@@ -40,7 +40,10 @@
     // sonraki fotoğraflar sırası yaklaşınca iner (CSS: .hazir olmayan adımın fotoğrafı kapalı)
     var getir = function (i) { var g = adim[i] && !adim[i].classList.contains('hazir') && $('img', adim[i]); if (g) { adim[i].classList.add('hazir'); g.removeAttribute('loading'); if (g.decode) g.decode().catch(function () {}); } };
     addEventListener('load', function () { getir(simdi + 1); });
+    // çok uzun ekranda (arama robotunun çizimi) sahne CSS'te kapalı: adımlar alt alta, hepsi okunur
+    var uzun = matchMedia('(min-height:1600px) and (max-aspect-ratio:1/2)');
     var ilerle = function () {
+      if (uzun.matches) { if (simdi !== -2) { simdi = -2; adim.forEach(function (e) { e.removeAttribute('inert'); }); } return; }
       var k = sahne.getBoundingClientRect(), y = k.height - innerHeight; if (k.bottom < -200) return;
       sec(Math.max(0, Math.min(adim.length - 1, Math.floor(-k.top / y * adim.length))));
     };
