@@ -351,3 +351,6 @@ main:not(.ana)>.legal{padding-top:20px}.legal>*{max-width:76ch}.legal h2{margin:
 }
 @media (min-width:901px) and (max-width:1100px){.supply-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* yaprak karşılaştırması: iki sütun da düz metin */
+.price-table.yaprak-fark td,.price-table.yaprak-fark td:nth-child(2),.price-table.yaprak-fark td:last-child,.price-table.yaprak-fark th:last-child{font:inherit;white-space:normal;text-align:left}
+@media(max-width:760px){.price-table.yaprak-fark{font-size:15.5px}.price-table.yaprak-fark tbody th{font-size:18px}}
