@@ -24,7 +24,7 @@
   // Açık / kapalı: her gün 08.00-18.00, Türkiye saati
   $$('[data-acik]').forEach(function (e) {
     var s; try { s = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/Istanbul' }).format(new Date()); } catch (h) { return; }
-    e.textContent = s >= 8 && s < 18 ? 'Şu an açığız. Her gün 08.00–18.00.' : 'Şu an kapalıyız, mesajınızı bırakın. Her gün 08.00–18.00.';
+    e.textContent = s >= 8 && s < 18 ? 'Şu an açığız.' : 'Şu an kapalıyız, mesajınızı bırakın.';
   });
 
   // Açılış sahnesi: kaydırdıkça yapraktan sofraya
